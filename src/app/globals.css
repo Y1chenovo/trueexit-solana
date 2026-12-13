@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TrueExit v4.0 — Real Consumer Product Design System
+   Warm Editorial Ivory Light (default) + Soft Warm Obsidian Dark
+   Inspired by Mercury, Zerion, Phantom & Stripe
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f1ec;
+  --bg-hover: #ece9e2;
+  --bg-header: rgba(250, 249, 246, 0.86);
+  --bg-popover: #ffffff;
+
+  --text-primary: #141518;
+  --text-secondary: #4e535d;
+  --text-muted: #7e838e;
+
+  --border-primary: rgba(20, 21, 24, 0.08);
+  --border-strong: rgba(20, 21, 24, 0.16);
+
+  --accent-positive: #0f7a43;
+  --accent-positive-bg: rgba(15, 122, 67, 0.075);
+  --accent-positive-border: rgba(15, 122, 67, 0.2);
+
+  --accent-warn: #b45309;
+  --accent-warn-bg: rgba(180, 83, 9, 0.075);
+  --accent-warn-border: rgba(180, 83, 9, 0.22);
+
+  --accent-danger: #be2b3c;
+  --accent-danger-bg: rgba(190, 43, 60, 0.07);
+  --accent-danger-border: rgba(190, 43, 60, 0.2);
+
+  --btn-primary-bg: #141518;
+  --btn-primary-text: #faf9f6;
+
+  --chart-grid: rgba(20, 21, 24, 0.06);
+  --chart-axis: #7e838e;
+  --chart-paper: #9ea3ad;
+  --chart-real: #0f7a43;
+
+  --shadow-card: 0 1px 2px rgba(20, 21, 24, 0.03), 0 8px 24px -14px rgba(20, 21, 24, 0.07);
+  --shadow-popover: 0 4px 12px rgba(20, 21, 24, 0.06), 0 18px 40px -10px rgba(20, 21, 24, 0.14);
+  --shadow-floating: 0 8px 32px -4px rgba(20, 21, 24, 0.18), 0 2px 8px rgba(20, 21, 24, 0.08);
+
+  --shimmer-base: #edeae3;
+  --shimmer-highlight: #f7f5f0;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0f1114;
+  --bg-surface: #16191e;
+  --bg-subtle: #1d2128;
+  --bg-hover: #252a33;
+  --bg-header: rgba(15, 17, 20, 0.86);
+  --bg-popover: #1a1e25;
+
+  --text-primary: #f1f2f4;
+  --text-secondary: #a2a8b4;
+  --text-muted: #6f7684;
+
+  --border-primary: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent-positive: #34d399;
+  --accent-positive-bg: rgba(52, 211, 153, 0.1);
+  --accent-positive-border: rgba(52, 211, 153, 0.24);
+
+  --accent-warn: #f5b041;
+  --accent-warn-bg: rgba(245, 176, 65, 0.1);
+  --accent-warn-border: rgba(245, 176, 65, 0.24);
+
+  --accent-danger: #fb7185;
+  --accent-danger-bg: rgba(251, 113, 133, 0.1);
+  --accent-danger-border: rgba(251, 113, 133, 0.24);
+
+  --btn-primary-bg: #f1f2f4;
+  --btn-primary-text: #0f1114;
+
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-axis: #7a8190;
+  --chart-paper: #6b7280;
+  --chart-real: #34d399;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 10px 28px -14px rgba(0, 0, 0, 0.48);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.42), 0 24px 48px -12px rgba(0, 0, 0, 0.62);
+  --shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.58);
+
+  --shimmer-base: #1b1f26;
+  --shimmer-highlight: #242a34;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.te-hero-glow {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% -10%,
+    rgba(15, 122, 67, 0.08),
+    transparent 70%
+  );
+}
+
+[data-theme="dark"] .te-hero-glow {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% -10%,
+    rgba(52, 211, 153, 0.085),
+    transparent 70%
+  );
+}
+
+.te-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, background-color 200ms ease, box-shadow 180ms ease;
+}
+
+.te-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-primary);
+}
+
+.te-popover {
+  background-color: var(--bg-popover);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-popover);
+  animation: tePopoverIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-floating-bar {
+  box-shadow: var(--shadow-floating);
+  animation: teSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-fade-in {
+  animation: teFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.te-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-base) 25%,
+    var(--shimmer-highlight) 50%,
+    var(--shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: teShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes tePopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes teSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes teFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes teShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Tactile minimalist range slider */
+input[type="range"].exit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+input[type="range"].exit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2.5px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].exit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+/* Refined thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
