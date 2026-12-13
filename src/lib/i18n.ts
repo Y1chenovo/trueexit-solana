@@ -76,7 +76,7 @@ export const DICT = {
     filterAll: "All",
     filterTraps: "Illiquid",
     filterThin: "Thin",
-    filterCaution: "Caution",
+    filterCaution: "Moderate",
     filterSafe: "Liquid",
     filterPlaceholder: "Search assets…",
     sortPaper: "Sort: Paper Value",

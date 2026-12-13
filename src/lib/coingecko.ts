@@ -21,6 +21,14 @@ interface CacheEntry<T> {
 
 const memoryCache = new Map<string, CacheEntry<unknown>>();
 
+function sanitizeImageUrl(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  if (/missing[_-]?/i.test(trimmed)) return null;
+  return trimmed;
+}
+
 function getCached<T>(key: string): T | null {
   const entry = memoryCache.get(key);
   if (!entry) return null;
@@ -342,10 +350,7 @@ export async function fetchMultiTokenMarkets(
           mint,
           symbol: attr.symbol || known?.symbol || `${mint.slice(0, 4)}..`,
           name: attr.name || known?.name || `SPL Token ${mint.slice(0, 6)}`,
-          imageUrl:
-            attr.image_url && attr.image_url !== "missing.png"
-              ? attr.image_url
-              : known?.imageUrl || null,
+          imageUrl: sanitizeImageUrl(attr.image_url) || known?.imageUrl || null,
           priceUsd: Number.isFinite(priceUsd) ? priceUsd : 0,
           priceChange24hPct: topPoolChange,
           fdvUsd: fdvUsd !== null && Number.isFinite(fdvUsd) ? fdvUsd : null,
@@ -458,10 +463,7 @@ export async function fetchTrendingPulse(): Promise<TrendingPulseResponse> {
         address: addr,
         symbol: tok.attributes?.symbol || "TOKEN",
         name: tok.attributes?.name || "Solana Token",
-        imageUrl:
-          tok.attributes?.image_url && tok.attributes.image_url !== "missing.png"
-            ? tok.attributes.image_url
-            : null,
+        imageUrl: sanitizeImageUrl(tok.attributes?.image_url),
       });
     }
   }
@@ -616,11 +618,7 @@ export async function searchSolanaTokens(
           mint,
           symbol: tok?.attributes?.symbol || parsed.name.split("/")[0].trim(),
           name: tok?.attributes?.name || parsed.name,
-          imageUrl:
-            tok?.attributes?.image_url &&
-            tok.attributes.image_url !== "missing.png"
-              ? tok.attributes.image_url
-              : null,
+          imageUrl: sanitizeImageUrl(tok?.attributes?.image_url),
           priceUsd: parsed.priceUsd,
           reserveUsd: Math.round(parsed.reserveUsd),
           volume24hUsd: Math.round(parsed.volume24hUsd),
