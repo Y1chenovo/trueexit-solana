@@ -4,6 +4,7 @@
 > Built for the **CoinGecko × Superteam Long Tail Hackathon — Consumer Apps Track**.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-trueexit--solana.vercel.app-10B981?logo=vercel)](https://trueexit-solana.vercel.app)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-YouTube%20(2m18s)-FF0000?logo=youtube)](https://youtu.be/P_i5CjIRXnI)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)](https://nextjs.org/)
 [![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet%20%2B%20Devnet-14F195?logo=solana)](https://solana.com/)
 [![CoinGecko Onchain API](https://img.shields.io/badge/Data-CoinGecko%20Onchain%20API%20%26%20GeckoTerminal-8DC63F)](https://www.coingecko.com/en/api)
